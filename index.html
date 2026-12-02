@@ -1,0 +1,1253 @@
+<!--
+==========================================================================
+  Morel Taxi Services (DR Morel Taxi) — Bayahíbe & La Romana
+  Crafted by Studio Mogli — https://studiomogli.com
+==========================================================================
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Studio Mogli" />
+  <meta name="theme-color" content="#0B0F14" />
+
+  <title>Morel Taxi Services | Bayahíbe &amp; La Romana Private Transfers &amp; Excursions</title>
+  <meta name="description" content="5.0-star rated private airport transfers, cruise port pickups, and Isla Saona, Isla Catalina &amp; Cenote excursions from Bayahíbe and La Romana. Open 24/7 via WhatsApp." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Morel Taxi Services | Bayahíbe &amp; La Romana Transfers &amp; Excursions" />
+  <meta property="og:description" content="5.0 ★ (51 Google Reviews). Fast, safe door-to-door transfers across the Dominican Republic and private island excursions. Open 24/7." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_DO" />
+
+  <!-- Google Fonts: Outfit + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0F14',
+            carbon: '#131A22',
+            carbonLight: '#1A2430',
+            gold: {
+              DEFAULT: '#F5B700',
+              soft: '#FCD34D',
+              dim: 'rgba(245, 183, 0, 0.14)'
+            },
+            reef: {
+              DEFAULT: '#14B8A6',
+              dim: 'rgba(20, 184, 166, 0.14)'
+            },
+            wa: {
+              DEFAULT: '#16A34A',
+              hover: '#15803D'
+            }
+          },
+          fontFamily: {
+            display: ['"Outfit"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 16px 40px -16px rgba(0, 0, 0, 0.65)',
+            sheet: '0 28px 80px -12px rgba(0, 0, 0, 0.85)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Media protection */
+    img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Root-level portal backdrop */
+    #portal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(5, 8, 12, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    #portal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Root-level portal sheets (Mobile Bottom Sheet < 768px) */
+    .portal-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-top-left-radius: 1.5rem;
+      border-top-right-radius: 1.5rem;
+      padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      transform: translateY(105%);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .portal-sheet.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Desktop Centered Modal (>= 768px) */
+    @media (min-width: 768px) {
+      .portal-sheet {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: calc(100% - 2rem);
+        max-width: 460px;
+        max-height: 85vh;
+        border-radius: 1rem;
+        padding-bottom: 1.5rem;
+        transform: translate(-50%, -46%) scale(0.96);
+      }
+
+      .portal-sheet.is-open {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    /* Trigger active state */
+    .picker-trigger[aria-expanded="true"] {
+      border-color: #F5B700;
+      box-shadow: 0 0 0 2px rgba(245, 183, 0, 0.22);
+    }
+
+    .picker-trigger[aria-expanded="true"] .picker-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Sticky mobile dock safe-area */
+    .dock-safe {
+      padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian text-white font-sans antialiased selection:bg-gold/30 selection:text-white overflow-x-hidden">
+
+  <!-- ======================================================================
+       1. Sticky Top Navigation Bar
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[68px] sm:h-[74px] flex items-center justify-between gap-3">
+      <!-- Brand Lockup -->
+      <a href="#top" class="flex flex-col leading-none group focus:outline-none">
+        <span class="font-display font-extrabold text-[17px] sm:text-[19px] tracking-[0.06em] text-white inline-flex items-center gap-1.5">
+          MOREL TAXI
+          <span class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></span>
+        </span>
+        <span class="text-[10px] font-semibold tracking-[0.22em] text-white/60 uppercase mt-1">SERVICES · 24/7</span>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-white/75" aria-label="Primary">
+        <a href="#transfers" data-i18n="nav_transfers" class="hover:text-gold transition-colors">Transfers</a>
+        <a href="#excursions" data-i18n="nav_excursions" class="hover:text-gold transition-colors">Excursions</a>
+        <a href="#reviews" data-i18n="nav_reviews" class="hover:text-gold transition-colors">Reviews (5.0★)</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- EN | ES Toggle -->
+        <div class="inline-flex items-center bg-carbon border border-white/10 rounded-full p-[3px]" role="group" aria-label="Language toggle">
+          <button type="button" id="btn-lang-en" onclick="MorelApp.setLang('en', true)" aria-pressed="true" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wider transition bg-gold text-obsidian">EN</button>
+          <button type="button" id="btn-lang-es" onclick="MorelApp.setLang('es', true)" aria-pressed="false" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wider transition text-white/70 hover:text-white">ES</button>
+        </div>
+
+        <!-- Compact WhatsApp CTA -->
+        <a href="https://wa.me/18493306312" data-wa-action="general" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-full shadow-lg shadow-black/40 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. Full-Bleed Atmospheric Hero + 2-Mode Interactive Trip Desk
+       ====================================================================== -->
+  <section id="top" class="relative pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24 overflow-hidden">
+    <!-- Full-Bleed Hero Backdrop -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <img
+        src="hero-beach.jpg"
+        alt="Bayahíbe Turquoise Coastline"
+        onerror="this.src='https://placehold.co/1600x900/0B0F14/14B8A6?text=Bayahibe+Coast'"
+        class="w-full h-full object-cover object-center opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/70 to-obsidian"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/50 to-obsidian/75"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-7">
+        <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0xad85201eb1d15529:0xa9c0ac0d54fc01f4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-carbon/85 hover:bg-carbon border border-gold/45 hover:border-gold backdrop-blur-md rounded-full px-4 py-2 mb-6 transition">
+          <span class="text-gold text-sm tracking-tight" aria-hidden="true">★★★★★</span>
+          <span class="text-white text-xs sm:text-[13px] font-semibold" data-i18n="hero_pill">5.0 · 51 Google Reviews · Open 24/7</span>
+        </a>
+
+        <h1 class="font-display font-bold text-[34px] sm:text-[48px] lg:text-[54px] leading-[1.08] tracking-tight text-white mb-5" data-i18n="hero_title">
+          Fast, Safe Transfers &amp; Island Excursions from <span class="text-gold">Bayahíbe.</span>
+        </h1>
+
+        <p class="text-white/80 text-[15px] sm:text-[17px] leading-relaxed max-w-xl mb-7" data-i18n="hero_subtitle">
+          Private door-to-door service across the Dominican Republic in a modern A/C Hyundai H1 minivan. Direct with your professional driver — zero middleman fees.
+        </p>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm font-medium text-white/80">
+          <span class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-reef"></span>
+            <span data-i18n="hero_tag_1">Bayahíbe · La Romana · Nationwide DR</span>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <span data-i18n="hero_tag_2">PUJ · LRM · SDQ &amp; Cruise Port</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right 2-Mode Interactive Trip Desk -->
+      <div class="lg:col-span-5">
+        <div class="bg-carbon border border-white/10 border-t-2 border-t-gold rounded-2xl p-5 sm:p-6 shadow-card">
+          <!-- Mode Tab Switcher -->
+          <div class="grid grid-cols-2 gap-1.5 bg-obsidian/90 p-1 rounded-xl border border-white/10 mb-5" role="tablist" aria-label="Service mode">
+            <button type="button" id="tab-transfer" role="tab" aria-selected="true" onclick="MorelApp.setMode('transfer')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-gold text-obsidian" data-i18n="tab_transfer">Airport &amp; Transfers</button>
+            <button type="button" id="tab-excursion" role="tab" aria-selected="false" onclick="MorelApp.setMode('excursion')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-white/70 hover:text-white" data-i18n="tab_excursion">Island Excursions</button>
+          </div>
+
+          <form id="trip-desk-form" class="flex flex-col gap-3.5">
+            <!-- Trigger 1: Route / Excursion -->
+            <div>
+              <span id="lbl-route" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-white/60 mb-1.5" data-i18n="lbl_route_transfer">Select Route</span>
+              <button type="button" id="trigger-route" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet-route" onclick="MorelApp.openSheet('route')" class="picker-trigger w-full flex items-center justify-between gap-2.5 bg-obsidian hover:bg-obsidian/80 border border-white/10 hover:border-gold/60 rounded-xl px-3.5 py-3.5 text-left transition">
+                <span class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <span id="val-route-code" class="bg-gold/15 text-gold text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-md shrink-0">PUJ</span>
+                  <span id="val-route-text" class="text-sm font-semibold text-white truncate">Punta Cana Airport (PUJ) ↔ Bayahíbe</span>
+                </span>
+                <svg class="picker-chevron w-4 h-4 text-gold shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+              </button>
+            </div>
+
+            <!-- Row: Passengers + Date (Optional) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Trigger 2: Passengers -->
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-white/60 mb-1.5" data-i18n="lbl_pax">Passengers</span>
+                <button type="button" id="trigger-pax" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet-pax" onclick="MorelApp.openSheet('pax')" class="picker-trigger w-full flex items-center justify-between gap-2 bg-obsidian hover:bg-obsidian/80 border border-white/10 hover:border-gold/60 rounded-xl px-3.5 py-3.5 text-left transition">
+                  <span id="val-pax-text" class="text-sm font-semibold text-white truncate">1–3 Travelers</span>
+                  <svg class="picker-chevron w-4 h-4 text-gold shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                </button>
+              </div>
+
+              <!-- Trigger 3: Date (Optional) -->
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-white/60 mb-1.5" data-i18n="lbl_date">Date (Optional)</span>
+                <button type="button" id="trigger-cal" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet-cal" onclick="MorelApp.openSheet('cal')" class="picker-trigger w-full flex items-center justify-between gap-2 bg-obsidian hover:bg-obsidian/80 border border-white/10 hover:border-gold/60 rounded-xl px-3.5 py-3.5 text-left transition">
+                  <span id="val-cal-text" class="text-sm font-medium text-white/60 truncate">Select Date</span>
+                  <svg class="w-4 h-4 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Input 4: Optional Notes -->
+            <div>
+              <label for="input-notes" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-white/60 mb-1.5" id="lbl-notes" data-i18n="lbl_notes_transfer">Flight # or Hotel (Optional)</label>
+              <input
+                type="text"
+                id="input-notes"
+                autocomplete="off"
+                placeholder="e.g. AA 1420 / Hilton La Romana"
+                class="w-full bg-obsidian border border-white/10 focus:border-gold focus:outline-none rounded-xl px-3.5 py-3 text-sm text-white placeholder-white/35 transition"
+              />
+            </div>
+
+            <!-- Quote Strip -->
+            <div class="flex items-center justify-between gap-2 bg-obsidian/70 border border-white/10 rounded-xl px-3.5 py-2.5 mt-0.5">
+              <span class="text-xs font-semibold text-gold" data-i18n="quote_fair">Direct Fair Quote</span>
+              <span class="text-[11px] text-white/60 text-right" data-i18n="quote_sub">Confirmed on WhatsApp · No Middleman Fees</span>
+            </div>
+
+            <!-- WhatsApp Emerald Submit CTA -->
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-wa-hover active:scale-[0.99] text-white text-[15px] font-bold py-3.5 px-5 rounded-xl shadow-lg shadow-black/40 transition mt-0.5">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+              </svg>
+              <span data-i18n="desk_cta">Get Direct Quote on WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. 3-Pillar Service Strip
+       ====================================================================== -->
+  <section class="border-y border-white/10 bg-carbon/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+        </div>
+        <div>
+          <h2 class="font-display font-bold text-sm sm:text-base text-white" data-i18n="pillar_1_title">Door-to-Door Service</h2>
+          <p class="text-xs sm:text-sm text-white/65 mt-0.5" data-i18n="pillar_1_desc">Direct pickup from your airport terminal, cruise port, villa, or resort.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-reef/15 border border-reef/30 text-reef flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+        </div>
+        <div>
+          <h2 class="font-display font-bold text-sm sm:text-base text-white" data-i18n="pillar_2_title">Modern A/C Vehicle</h2>
+          <p class="text-xs sm:text-sm text-white/65 mt-0.5" data-i18n="pillar_2_desc">Clean, spacious silver Hyundai H1 minivan with cold air conditioning.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        </div>
+        <div>
+          <h2 class="font-display font-bold text-sm sm:text-base text-white" data-i18n="pillar_3_title">Professional Chauffeur</h2>
+          <p class="text-xs sm:text-sm text-white/65 mt-0.5" data-i18n="pillar_3_desc">Punctual, honest, 5.0-star rated local service available 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. Nationwide & Airport Transfers Showcase (puj-transfer.jpg)
+       ====================================================================== -->
+  <section id="transfers" class="py-16 sm:py-22">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold" data-i18n="tr_eyebrow">Airports &amp; Nationwide Transfers</p>
+        <h2 class="font-display font-bold text-[30px] sm:text-[38px] leading-tight text-white mt-2" data-i18n="tr_title">Private Transfers Across the Dominican Republic</h2>
+      </div>
+
+      <div class="bg-carbon border border-white/10 rounded-2xl overflow-hidden shadow-card grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Vehicle Image -->
+        <div class="lg:col-span-6 relative min-h-[260px] sm:min-h-[340px] bg-obsidian">
+          <img
+            src="puj-transfer.jpg"
+            alt="Silver Hyundai H1 Minivan at Punta Cana International Airport"
+            onerror="this.src='https://placehold.co/900x650/131A22/F5B700?text=Hyundai+H1+Airport+Transfer'"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center gap-2">
+            <span class="bg-obsidian/85 backdrop-blur-md border border-white/15 text-white text-xs font-semibold px-3 py-1.5 rounded-full" data-i18n="tr_van_badge">Modern Hyundai H1 · Cold A/C</span>
+            <span class="bg-gold text-obsidian text-xs font-bold px-3 py-1.5 rounded-full" data-i18n="tr_private_badge">100% Private Ride</span>
+          </div>
+        </div>
+
+        <!-- Right Quick 1-Tap Route Pills -->
+        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white" data-i18n="tr_card_title">Tap Any Route for a Direct Fair Quote</h3>
+            <p class="text-sm text-white/70 mt-2 leading-relaxed" data-i18n="tr_card_desc">
+              Skip crowded shuttles. Tap your airport or destination below to confirm your private pickup directly on WhatsApp.
+            </p>
+
+            <div class="mt-6 space-y-2.5">
+              <a href="https://wa.me/18493306312" data-wa-action="route" data-wa-key="puj" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 bg-obsidian hover:bg-carbonLight border border-white/10 hover:border-gold/60 rounded-xl px-4 py-3.5 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="bg-gold/15 text-gold text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0">PUJ</span>
+                  <span class="text-sm font-semibold text-white truncate" data-i18n="rt_puj">Punta Cana Airport (PUJ)</span>
+                </div>
+                <span class="text-xs font-bold text-gold shrink-0" data-i18n="direct_quote_arrow">Direct Quote →</span>
+              </a>
+
+              <a href="https://wa.me/18493306312" data-wa-action="route" data-wa-key="lrm" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 bg-obsidian hover:bg-carbonLight border border-white/10 hover:border-gold/60 rounded-xl px-4 py-3.5 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="bg-gold/15 text-gold text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0">LRM</span>
+                  <span class="text-sm font-semibold text-white truncate" data-i18n="rt_lrm">La Romana Airport (LRM)</span>
+                </div>
+                <span class="text-xs font-bold text-gold shrink-0" data-i18n="direct_quote_arrow">Direct Quote →</span>
+              </a>
+
+              <a href="https://wa.me/18493306312" data-wa-action="route" data-wa-key="sdq" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 bg-obsidian hover:bg-carbonLight border border-white/10 hover:border-gold/60 rounded-xl px-4 py-3.5 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="bg-gold/15 text-gold text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0">SDQ</span>
+                  <span class="text-sm font-semibold text-white truncate" data-i18n="rt_sdq">Santo Domingo Airport (SDQ)</span>
+                </div>
+                <span class="text-xs font-bold text-gold shrink-0" data-i18n="direct_quote_arrow">Direct Quote →</span>
+              </a>
+
+              <a href="https://wa.me/18493306312" data-wa-action="route" data-wa-key="cruise" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 bg-obsidian hover:bg-carbonLight border border-white/10 hover:border-reef/60 rounded-xl px-4 py-3.5 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="bg-reef/15 text-reef text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0">PORT</span>
+                  <span class="text-sm font-semibold text-white truncate" data-i18n="rt_cruise">La Romana Cruise Port Pickup</span>
+                </div>
+                <span class="text-xs font-bold text-reef shrink-0" data-i18n="direct_quote_arrow">Direct Quote →</span>
+              </a>
+
+              <a href="https://wa.me/18493306312" data-wa-action="route" data-wa-key="nationwide" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 bg-obsidian hover:bg-carbonLight border border-white/10 hover:border-gold/60 rounded-xl px-4 py-3.5 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="bg-white/10 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0">DR</span>
+                  <span class="text-sm font-semibold text-white truncate" data-i18n="rt_nationwide">Nationwide Dominican Republic</span>
+                </div>
+                <span class="text-xs font-bold text-gold shrink-0" data-i18n="direct_quote_arrow">Direct Quote →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. Island & Cenote Excursions Bento Grid
+       ====================================================================== -->
+  <section id="excursions" class="py-14 sm:py-20 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-reef" data-i18n="ex_eyebrow">Bayahíbe &amp; Caribbean Experiences</p>
+          <h2 class="font-display font-bold text-[30px] sm:text-[38px] leading-tight text-white mt-2" data-i18n="ex_title">Island &amp; Cenote Excursions</h2>
+          <p class="text-sm sm:text-base text-white/70 mt-2.5" data-i18n="ex_subtitle">
+            Private transport and curated excursions from Bayahíbe and La Romana—tap any experience for a direct fair quote.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Card 1: Isla Saona -->
+        <article class="group relative rounded-2xl overflow-hidden border border-white/10 bg-carbon min-h-[300px] sm:min-h-[340px] flex flex-col justify-end shadow-card">
+          <img
+            src="tour-catamaran.jpg"
+            alt="Isla Saona Catamaran Excursion"
+            onerror="this.src='https://placehold.co/900x650/131A22/14B8A6?text=Isla+Saona+Excursion'"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent"></div>
+          <div class="relative z-10 p-6">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-gold bg-obsidian/80 border border-gold/30 px-2.5 py-1 rounded-full mb-2.5" data-i18n="ex_1_tag">Signature Island Day</span>
+            <h3 class="font-display font-bold text-2xl text-white" data-i18n="ex_1_title">Isla Saona Excursion</h3>
+            <p class="text-sm text-white/80 mt-1.5 leading-relaxed" data-i18n="ex_1_desc">Sail turquoise Caribbean waters to white-sand beaches and palm-lined shores with direct pickup.</p>
+            <a href="https://wa.me/18493306312" data-wa-action="excursion" data-wa-key="saona" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+              <span data-i18n="ex_cta">Request Direct Quote</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: Isla Catalina -->
+        <article class="group relative rounded-2xl overflow-hidden border border-white/10 bg-carbon min-h-[300px] sm:min-h-[340px] flex flex-col justify-end shadow-card">
+          <img
+            src="tour-natural-pool.jpg"
+            alt="Isla Catalina & Natural Pool"
+            onerror="this.src='https://placehold.co/900x650/131A22/14B8A6?text=Isla+Catalina+Natural+Pool'"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent"></div>
+          <div class="relative z-10 p-6">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-reef bg-obsidian/80 border border-reef/30 px-2.5 py-1 rounded-full mb-2.5" data-i18n="ex_2_tag">Snorkel &amp; Sandbar</span>
+            <h3 class="font-display font-bold text-2xl text-white" data-i18n="ex_2_title">Isla Catalina &amp; Natural Pool</h3>
+            <p class="text-sm text-white/80 mt-1.5 leading-relaxed" data-i18n="ex_2_desc">Crystal-clear shallow waters, reef snorkeling, and relaxing island time off the coast of La Romana.</p>
+            <a href="https://wa.me/18493306312" data-wa-action="excursion" data-wa-key="catalina" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+              <span data-i18n="ex_cta">Request Direct Quote</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: Bayahíbe Cenote Caves -->
+        <article class="group relative rounded-2xl overflow-hidden border border-white/10 bg-carbon min-h-[300px] sm:min-h-[340px] flex flex-col justify-end shadow-card">
+          <img
+            src="tour-cenote-glow.jpg"
+            alt="Bayahíbe Cenote Caves"
+            onerror="this.src='https://placehold.co/900x650/131A22/14B8A6?text=Bayahibe+Cenote+Caves'"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent"></div>
+          <div class="relative z-10 p-6">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-reef bg-obsidian/80 border border-reef/30 px-2.5 py-1 rounded-full mb-2.5" data-i18n="ex_3_tag">Freshwater Adventure</span>
+            <h3 class="font-display font-bold text-2xl text-white" data-i18n="ex_3_title">Bayahíbe Cenote Caves</h3>
+            <p class="text-sm text-white/80 mt-1.5 leading-relaxed" data-i18n="ex_3_desc">Explore illuminated underground limestone caves and swim in glowing blue freshwater springs.</p>
+            <a href="https://wa.me/18493306312" data-wa-action="excursion" data-wa-key="cenote" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+              <span data-i18n="ex_cta">Request Direct Quote</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 4: Post-Cruise Private Tours & Hidden Springs -->
+        <article class="group relative rounded-2xl overflow-hidden border border-white/10 bg-carbon min-h-[300px] sm:min-h-[340px] flex flex-col justify-end shadow-card">
+          <img
+            src="tour-cenote-float.jpg"
+            alt="Post-Cruise Private Tours & Hidden Springs"
+            onerror="this.src='https://placehold.co/900x650/131A22/14B8A6?text=Post-Cruise+Private+Tours'"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent"></div>
+          <div class="relative z-10 p-6">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-gold bg-obsidian/80 border border-gold/30 px-2.5 py-1 rounded-full mb-2.5" data-i18n="ex_4_tag">Custom Schedule</span>
+            <h3 class="font-display font-bold text-2xl text-white" data-i18n="ex_4_title">Post-Cruise Private Tours &amp; Hidden Springs</h3>
+            <p class="text-sm text-white/80 mt-1.5 leading-relaxed" data-i18n="ex_4_desc">Flexible sightseeing after your cruise or before your flight—luggage stays safe in your private van.</p>
+            <a href="https://wa.me/18493306312" data-wa-action="excursion" data-wa-key="postcruise" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+              <span data-i18n="ex_cta">Request Direct Quote</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. Featured Verified Google Review Spotlight (review-lisa.jpg)
+       ====================================================================== -->
+  <section id="reviews" class="py-16 sm:py-22 border-t border-white/10 bg-carbon/35">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold" data-i18n="rev_eyebrow">VERIFIED 5.0 ★ GOOGLE REVIEW</p>
+        <h2 class="font-display font-bold text-[30px] sm:text-[38px] leading-tight text-white mt-2" data-i18n="rev_title">Trusted by Airport, Cruise &amp; Family Travelers.</h2>
+      </div>
+
+      <!-- Asymmetric Dark Luxury Review Spotlight Card -->
+      <article class="bg-carbon border border-white/10 rounded-2xl overflow-hidden shadow-card grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left / Top Real Traveler Photo -->
+        <div class="lg:col-span-5 relative min-h-[290px] sm:min-h-[360px] bg-obsidian">
+          <img
+            src="review-lisa.jpg"
+            alt="Travelers by the coastal tidepools in Bayahíbe"
+            onerror="this.src='https://placehold.co/800x900/131A22/F5B700?text=Verified+Google+Review+Photo'"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
+          <span class="absolute bottom-4 left-4 right-4 inline-flex items-center gap-2 bg-obsidian/85 backdrop-blur-md border border-white/15 text-white/90 text-xs font-medium px-3 py-1.5 rounded-full w-fit" data-i18n="rev_photo_caption">
+            Photo from verified Google review · Bayahíbe Coast
+          </span>
+        </div>
+
+        <!-- Right / Bottom Verbatim Review Content -->
+        <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative">
+          <!-- Decorative Gold Quote Mark -->
+          <div class="text-gold/20 font-display font-extrabold text-7xl leading-none select-none absolute top-5 right-7" aria-hidden="true">“</div>
+
+          <div>
+            <!-- Reviewer Header -->
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+              <div class="w-11 h-11 rounded-full bg-gold/15 border border-gold/40 text-gold font-display font-bold text-lg flex items-center justify-center shrink-0">L</div>
+              <div>
+                <h3 class="font-display font-bold text-lg text-white leading-tight">Lisa Brandt</h3>
+                <div class="flex flex-wrap items-center gap-2 mt-1">
+                  <span class="text-gold text-sm tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+                  <span class="text-[11px] font-semibold text-white/80 bg-obsidian border border-white/10 px-2.5 py-0.5 rounded-full" data-i18n="rev_tag_price">Great price</span>
+                  <span class="text-[11px] font-semibold text-white/80 bg-obsidian border border-white/10 px-2.5 py-0.5 rounded-full" data-i18n="rev_tag_family">Family</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full Verbatim English Review -->
+            <blockquote class="font-display text-xl sm:text-2xl font-medium text-white leading-relaxed">
+              “Excellent service. Very reliable airport pickup. After our cruise we had a tour and that was really nice as well. Reasonable prices. Honest guy!”
+            </blockquote>
+
+            <!-- Spanish Translation Line (Shown in ES mode) -->
+            <p id="rev-es-translation" class="hidden mt-3 text-sm italic text-white/70 leading-relaxed border-l-2 border-gold/50 pl-3.5">
+              “Excelente servicio. Recogida en el aeropuerto muy confiable. Después de nuestro crucero hicimos un tour y también estuvo muy bueno. Precios razonables. ¡Un tipo honesto!”
+            </p>
+
+            <!-- Verified Google Review Highlight Badges -->
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-obsidian/80 border border-white/10 rounded-xl px-4 py-3 flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                <span class="text-xs sm:text-sm font-medium text-white/90" data-i18n="rev_badge_1">Booking process: <strong class="text-white">Very easy</strong></span>
+              </div>
+              <div class="bg-obsidian/80 border border-white/10 rounded-xl px-4 py-3 flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-reef shrink-0"></span>
+                <span class="text-xs sm:text-sm font-medium text-white/90" data-i18n="rev_badge_2">Ease of reaching staff: <strong class="text-white">Very easy</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Row -->
+          <div class="mt-7 pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
+            <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0xad85201eb1d15529:0xa9c0ac0d54fc01f4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-obsidian hover:bg-carbonLight border border-gold/45 hover:border-gold text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl transition">
+              <span class="text-gold">★</span>
+              <span data-i18n="rev_cta_maps">Read All 51 Five-Star Reviews on Google Maps</span>
+            </a>
+
+            <a href="https://www.instagram.com/moreltaxiservices/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-obsidian hover:bg-carbonLight border border-white/15 text-white/85 hover:text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl transition">
+              <svg class="w-4 h-4 text-gold shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <span>@moreltaxiservices</span>
+            </a>
+
+            <a href="https://wa.me/18493306312" data-wa-action="general" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl transition" data-i18n="rev_cta_wa">
+              Book on WhatsApp →
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. Footer & Sticky Mobile Dock
+       ====================================================================== -->
+  <footer class="border-t border-white/10 bg-obsidian pt-12 pb-28 md:pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/10">
+        <div>
+          <p class="font-display font-extrabold text-xl tracking-[0.06em] text-white inline-flex items-center gap-2">
+            MOREL TAXI SERVICES
+            <span class="w-2 h-2 rounded-full bg-gold inline-block"></span>
+          </p>
+          <p class="text-sm text-white/65 mt-2" data-i18n="ft_area">Bayahíbe &amp; La Romana, Dominican Republic · Open 24/7</p>
+          <div class="flex flex-wrap items-center gap-4 mt-3 text-sm">
+            <a href="tel:+18493306312" class="text-white hover:text-gold font-semibold transition">+1 (849) 330-6312</a>
+            <span class="text-white/25">•</span>
+            <a href="https://www.instagram.com/moreltaxiservices/" target="_blank" rel="noopener noreferrer" class="text-white/75 hover:text-gold transition">@moreltaxiservices</a>
+            <span class="text-white/25">•</span>
+            <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0xad85201eb1d15529:0xa9c0ac0d54fc01f4" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline transition" data-i18n="ft_maps">Google Maps (5.0 ★) ↗</a>
+          </div>
+        </div>
+
+        <a href="https://wa.me/18493306312" data-wa-action="general" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white text-sm font-bold px-5 py-3.5 rounded-xl transition shrink-0" data-i18n="ft_cta">
+          Message on WhatsApp →
+        </a>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+        <p>© <span id="year"></span> Morel Taxi Services (DR Morel Taxi). <span data-i18n="ft_rights">All rights reserved.</span></p>
+        <a href="https://studiomogli.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white/65 hover:text-gold transition">
+          <span data-i18n="ft_crafted">Crafted by</span>
+          <span class="font-display font-bold text-gold">Studio Mogli</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Dock (md:hidden) -->
+  <div class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-obsidian/95 backdrop-blur-md border-t border-white/10 px-4 pt-3 dock-safe">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex flex-col shrink-0">
+        <span class="text-xs font-bold text-white inline-flex items-center gap-1"><span class="text-gold">5.0 ★</span> · 24/7</span>
+        <span class="text-[11px] text-white/65">Bayahíbe · La Romana</span>
+      </div>
+      <a href="https://wa.me/18493306312" data-wa-action="general" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-sm font-bold py-3 px-4 rounded-xl transition">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+        </svg>
+        <span data-i18n="dock_cta">WhatsApp Quote</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       V4 ROOT-LEVEL PORTAL OVERLAYS (Direct Children of <body>)
+       ====================================================================== -->
+  <div id="portal-backdrop" aria-hidden="true"></div>
+
+  <!-- Sheet 1: Route / Excursion Picker -->
+  <div id="sheet-route" role="dialog" aria-modal="true" aria-labelledby="sheet-route-title" class="portal-sheet bg-carbon border-t md:border border-white/15 shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-white/10">
+      <h3 id="sheet-route-title" class="font-display font-bold text-lg text-white">Select Route</h3>
+      <button type="button" onclick="MorelApp.closeSheets()" aria-label="Close" class="w-8 h-8 rounded-full bg-obsidian hover:bg-white/10 text-white/80 inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="route-list" class="flex flex-col gap-2"></div>
+  </div>
+
+  <!-- Sheet 2: Passengers Picker -->
+  <div id="sheet-pax" role="dialog" aria-modal="true" aria-labelledby="sheet-pax-title" class="portal-sheet bg-carbon border-t md:border border-white/15 shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-white/10">
+      <h3 id="sheet-pax-title" class="font-display font-bold text-lg text-white" data-i18n="lbl_pax">Passengers</h3>
+      <button type="button" onclick="MorelApp.closeSheets()" aria-label="Close" class="w-8 h-8 rounded-full bg-obsidian hover:bg-white/10 text-white/80 inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="pax-list" class="flex flex-col gap-2"></div>
+  </div>
+
+  <!-- Sheet 3: Pure Local-Timezone Mini Calendar -->
+  <div id="sheet-cal" role="dialog" aria-modal="true" aria-labelledby="sheet-cal-title" class="portal-sheet bg-carbon border-t md:border border-white/15 shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-white/10">
+      <h3 id="sheet-cal-title" class="font-display font-bold text-lg text-white" data-i18n="lbl_date">Date (Optional)</h3>
+      <button type="button" onclick="MorelApp.closeSheets()" aria-label="Close" class="w-8 h-8 rounded-full bg-obsidian hover:bg-white/10 text-white/80 inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Month Controls -->
+    <div class="flex items-center justify-between mb-3">
+      <button type="button" onclick="MorelApp.shiftMonth(-1)" aria-label="Previous month" class="w-9 h-9 rounded-lg bg-obsidian hover:bg-white/10 text-white inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <span id="cal-month-label" class="font-display font-bold text-base text-white"></span>
+      <button type="button" onclick="MorelApp.shiftMonth(1)" aria-label="Next month" class="w-9 h-9 rounded-lg bg-obsidian hover:bg-white/10 text-white inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+    </div>
+
+    <div id="cal-weekdays" class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold uppercase text-white/50 mb-1.5"></div>
+    <div id="cal-days" class="grid grid-cols-7 gap-1"></div>
+
+    <div class="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
+      <button type="button" onclick="MorelApp.clearDate()" class="text-xs font-semibold text-white/65 hover:text-white px-3 py-2 rounded-lg bg-obsidian border border-white/10 transition" data-i18n="cal_clear">Clear</button>
+      <button type="button" onclick="MorelApp.pickToday()" class="text-xs font-bold text-obsidian bg-gold hover:bg-gold-soft px-4 py-2 rounded-lg transition" data-i18n="cal_today">Today</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       V4 Application Engine
+       ====================================================================== -->
+  <script>
+    window.MorelApp = (function () {
+      'use strict';
+
+      const WA_BASE = 'https://wa.me/18493306312';
+      const STORAGE_KEY = 'dr_morel_lang';
+
+      let lang = 'en';
+      let mode = 'transfer'; // 'transfer' | 'excursion'
+      let activeSheet = null;
+      let selectedRouteId = 'puj';
+      let selectedExcursionId = 'saona';
+      let selectedPaxId = '1-3';
+      let selectedDate = null; // { y, m, d } in local time
+
+      const now = new Date();
+      let calYear = now.getFullYear();
+      let calMonth = now.getMonth();
+
+      const TRANSFERS = [
+        { id: 'puj', code: 'PUJ', en: 'Punta Cana Airport (PUJ) ↔ Bayahíbe / La Romana', es: 'Aeropuerto Punta Cana (PUJ) ↔ Bayahíbe / La Romana' },
+        { id: 'lrm', code: 'LRM', en: 'La Romana Airport (LRM) Transfer', es: 'Traslado Aeropuerto La Romana (LRM)' },
+        { id: 'sdq', code: 'SDQ', en: 'Santo Domingo Airport (SDQ) Transfer', es: 'Traslado Aeropuerto Santo Domingo (SDQ)' },
+        { id: 'cruise', code: 'PORT', en: 'La Romana Cruise Port Pickup', es: 'Recogida Puerto de Cruceros La Romana' },
+        { id: 'nationwide', code: 'DR', en: 'Nationwide Dominican Republic Transfer', es: 'Traslado a Todas Partes del País (RD)' },
+        { id: 'local', code: 'LOC', en: 'Local Bayahíbe / La Romana Ride', es: 'Traslado Local Bayahíbe / La Romana' }
+      ];
+
+      const EXCURSIONS = [
+        { id: 'saona', code: 'ISL', en: 'Isla Saona Excursion', es: 'Excursión a Isla Saona' },
+        { id: 'catalina', code: 'ISL', en: 'Isla Catalina Excursion', es: 'Excursión a Isla Catalina' },
+        { id: 'cenote', code: 'CAV', en: 'Bayahíbe Cenote Caves Tour', es: 'Tour Cuevas y Cenotes de Bayahíbe' },
+        { id: 'postcruise', code: 'VIP', en: 'Post-Cruise Private Sightseeing Tour', es: 'Tour Privado Post-Crucero' },
+        { id: 'custom', code: 'DAY', en: 'Custom Full-Day Tour', es: 'Tour Privado Personalizado (Día Completo)' }
+      ];
+
+      const PAX = [
+        { id: '1-3', en: '1–3 Travelers', es: '1–3 Pasajeros' },
+        { id: '4-6', en: '4–6 Travelers', es: '4–6 Pasajeros' },
+        { id: '7-10', en: '7–10 Group', es: 'Grupo de 7–10' },
+        { id: '11+', en: '11+ Large Group', es: 'Grupo Grande (11+)' }
+      ];
+
+      const MONTHS = {
+        en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+        es: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']
+      };
+
+      const WEEKDAYS = {
+        en: ['Su','Mo','Tu','We','Th','Fr','Sa'],
+        es: ['Do','Lu','Ma','Mi','Ju','Vi','Sá']
+      };
+
+      const I18N = {
+        en: {
+          nav_transfers: 'Transfers',
+          nav_excursions: 'Excursions',
+          nav_reviews: 'Reviews (5.0★)',
+          hero_pill: '5.0 · 51 Google Reviews · Open 24/7',
+          hero_title: 'Fast, Safe Transfers &amp; Island Excursions from <span class="text-gold">Bayahíbe.</span>',
+          hero_subtitle: 'Private door-to-door service across the Dominican Republic in a modern A/C Hyundai H1 minivan. Direct with your professional driver — zero middleman fees.',
+          hero_tag_1: 'Bayahíbe · La Romana · Nationwide DR',
+          hero_tag_2: 'PUJ · LRM · SDQ & Cruise Port',
+          tab_transfer: 'Airport & Transfers',
+          tab_excursion: 'Island Excursions',
+          lbl_route_transfer: 'Select Route',
+          lbl_route_excursion: 'Select Excursion',
+          lbl_pax: 'Passengers',
+          lbl_date: 'Date (Optional)',
+          lbl_notes_transfer: 'Flight # or Hotel (Optional)',
+          lbl_notes_excursion: 'Hotel or Cruise Ship (Optional)',
+          ph_notes_transfer: 'e.g. AA 1420 / Hilton La Romana',
+          ph_notes_excursion: 'e.g. Dreams Dominicus / Cruise Ship',
+          cal_placeholder: 'Select Date',
+          cal_clear: 'Clear',
+          cal_today: 'Today',
+          quote_fair: 'Direct Fair Quote',
+          quote_sub: 'Confirmed on WhatsApp · No Middleman Fees',
+          desk_cta: 'Get Direct Quote on WhatsApp',
+          pillar_1_title: 'Door-to-Door Service',
+          pillar_1_desc: 'Direct pickup from your airport terminal, cruise port, villa, or resort.',
+          pillar_2_title: 'Modern A/C Vehicle',
+          pillar_2_desc: 'Clean, spacious silver Hyundai H1 minivan with cold air conditioning.',
+          pillar_3_title: 'Professional Chauffeur',
+          pillar_3_desc: 'Punctual, honest, 5.0-star rated local service available 24/7.',
+          tr_eyebrow: 'Airports & Nationwide Transfers',
+          tr_title: 'Private Transfers Across the Dominican Republic',
+          tr_van_badge: 'Modern Hyundai H1 · Cold A/C',
+          tr_private_badge: '100% Private Ride',
+          tr_card_title: 'Tap Any Route for a Direct Fair Quote',
+          tr_card_desc: 'Skip crowded shuttles. Tap your airport or destination below to confirm your private pickup directly on WhatsApp.',
+          rt_puj: 'Punta Cana Airport (PUJ)',
+          rt_lrm: 'La Romana Airport (LRM)',
+          rt_sdq: 'Santo Domingo Airport (SDQ)',
+          rt_cruise: 'La Romana Cruise Port Pickup',
+          rt_nationwide: 'Nationwide Dominican Republic',
+          direct_quote_arrow: 'Direct Quote →',
+          ex_eyebrow: 'Bayahíbe & Caribbean Experiences',
+          ex_title: 'Island & Cenote Excursions',
+          ex_subtitle: 'Private transport and curated excursions from Bayahíbe and La Romana—tap any experience for a direct fair quote.',
+          ex_1_tag: 'Signature Island Day',
+          ex_1_title: 'Isla Saona Excursion',
+          ex_1_desc: 'Sail turquoise Caribbean waters to white-sand beaches and palm-lined shores with direct pickup.',
+          ex_2_tag: 'Snorkel & Sandbar',
+          ex_2_title: 'Isla Catalina & Natural Pool',
+          ex_2_desc: 'Crystal-clear shallow waters, reef snorkeling, and relaxing island time off the coast of La Romana.',
+          ex_3_tag: 'Freshwater Adventure',
+          ex_3_title: 'Bayahíbe Cenote Caves',
+          ex_3_desc: 'Explore illuminated underground limestone caves and swim in glowing blue freshwater springs.',
+          ex_4_tag: 'Custom Schedule',
+          ex_4_title: 'Post-Cruise Private Tours & Hidden Springs',
+          ex_4_desc: 'Flexible sightseeing after your cruise or before your flight—luggage stays safe in your private van.',
+          ex_cta: 'Request Direct Quote',
+          rev_eyebrow: 'VERIFIED 5.0 ★ GOOGLE REVIEW',
+          rev_title: 'Trusted by Airport, Cruise & Family Travelers.',
+          rev_photo_caption: 'Photo from verified Google review · Bayahíbe Coast',
+          rev_tag_price: 'Great price',
+          rev_tag_family: 'Family',
+          rev_badge_1: 'Booking process: <strong class="text-white">Very easy</strong>',
+          rev_badge_2: 'Ease of reaching staff: <strong class="text-white">Very easy</strong>',
+          rev_cta_maps: 'Read All 51 Five-Star Reviews on Google Maps',
+          rev_cta_wa: 'Book on WhatsApp →',
+          ft_area: 'Bayahíbe & La Romana, Dominican Republic · Open 24/7',
+          ft_maps: 'Google Maps (5.0 ★) ↗',
+          ft_cta: 'Message on WhatsApp →',
+          ft_rights: 'All rights reserved.',
+          ft_crafted: 'Crafted by',
+          dock_cta: 'WhatsApp Quote'
+        },
+        es: {
+          nav_transfers: 'Traslados',
+          nav_excursions: 'Excursiones',
+          nav_reviews: 'Reseñas (5.0★)',
+          hero_pill: '5.0 · 51 Reseñas en Google · Abierto 24/7',
+          hero_title: 'Traslados Rápidos y Seguros y Excursiones desde <span class="text-gold">Bayahíbe.</span>',
+          hero_subtitle: 'Servicio privado a domicilio en toda República Dominicana en una moderna minivan Hyundai H1 con A/C. Directo con tu chofer profesional — sin intermediarios.',
+          hero_tag_1: 'Bayahíbe · La Romana · Todo el País',
+          hero_tag_2: 'PUJ · LRM · SDQ y Puerto de Cruceros',
+          tab_transfer: 'Aeropuerto y Traslados',
+          tab_excursion: 'Excursiones',
+          lbl_route_transfer: 'Selecciona Ruta',
+          lbl_route_excursion: 'Selecciona Excursión',
+          lbl_pax: 'Pasajeros',
+          lbl_date: 'Fecha (Opcional)',
+          lbl_notes_transfer: 'Vuelo u Hotel (Opcional)',
+          lbl_notes_excursion: 'Hotel o Crucero (Opcional)',
+          ph_notes_transfer: 'ej. AA 1420 / Hilton La Romana',
+          ph_notes_excursion: 'ej. Dreams Dominicus / Crucero',
+          cal_placeholder: 'Elegir Fecha',
+          cal_clear: 'Limpiar',
+          cal_today: 'Hoy',
+          quote_fair: 'Cotización Directa',
+          quote_sub: 'Confirmada por WhatsApp · Sin Intermediarios',
+          desk_cta: 'Cotizar Directo por WhatsApp',
+          pillar_1_title: 'Servicio a Domicilio',
+          pillar_1_desc: 'Recogida directa en terminal de aeropuerto, puerto de cruceros, villa o resort.',
+          pillar_2_title: 'Vehículo Moderno con A/C',
+          pillar_2_desc: 'Minivan Hyundai H1 plateada, limpia, espaciosa y con aire acondicionado frío.',
+          pillar_3_title: 'Chofer Profesional',
+          pillar_3_desc: 'Servicio local puntual, honesto y calificado con 5.0 estrellas las 24 horas.',
+          tr_eyebrow: 'Aeropuertos y Traslados Nacionales',
+          tr_title: 'Traslados Privados a Todas Partes del País',
+          tr_van_badge: 'Hyundai H1 Moderna · A/C Frío',
+          tr_private_badge: '100% Privado',
+          tr_card_title: 'Toca Cualquier Ruta para Cotización Directa',
+          tr_card_desc: 'Evita transportes compartidos. Toca tu aeropuerto o destino para confirmar tu recogida privada directo por WhatsApp.',
+          rt_puj: 'Aeropuerto Punta Cana (PUJ)',
+          rt_lrm: 'Aeropuerto La Romana (LRM)',
+          rt_sdq: 'Aeropuerto Santo Domingo (SDQ)',
+          rt_cruise: 'Puerto de Cruceros La Romana',
+          rt_nationwide: 'Traslados a Todo el País (RD)',
+          direct_quote_arrow: 'Cotización Directa →',
+          ex_eyebrow: 'Experiencias en Bayahíbe y el Caribe',
+          ex_title: 'Excursiones a Islas y Cenotes',
+          ex_subtitle: 'Transporte privado y excursiones desde Bayahíbe y La Romana—toca cualquier experiencia para cotización directa.',
+          ex_1_tag: 'Día de Isla Clásico',
+          ex_1_title: 'Excursión a Isla Saona',
+          ex_1_desc: 'Navega por aguas turquesas hacia playas de arena blanca y palmeras con recogida directa.',
+          ex_2_tag: 'Snorkel y Piscina Natural',
+          ex_2_title: 'Isla Catalina y Piscina Natural',
+          ex_2_desc: 'Aguas cristalinas poco profundas, snorkel en arrecifes y relajación frente a la costa de La Romana.',
+          ex_3_tag: 'Aventura en Agua Dulce',
+          ex_3_title: 'Cuevas y Cenotes de Bayahíbe',
+          ex_3_desc: 'Explora cuevas subterráneas iluminadas y nada en manantiales de agua dulce azul cristalina.',
+          ex_4_tag: 'Horario Flexible',
+          ex_4_title: 'Tours Privados Post-Crucero y Manantiales',
+          ex_4_desc: 'Recorrido flexible después de tu crucero o antes de tu vuelo—tu equipaje viaja seguro en la van.',
+          ex_cta: 'Solicitar Cotización Directa',
+          rev_eyebrow: 'RESEÑA VERIFICADA DE 5.0 ★ EN GOOGLE',
+          rev_title: 'La Confianza de Viajeros de Aeropuerto, Cruceros y Familias.',
+          rev_photo_caption: 'Foto de reseña verificada en Google · Costa de Bayahíbe',
+          rev_tag_price: 'Buen precio',
+          rev_tag_family: 'Familia',
+          rev_badge_1: 'Proceso de reserva: <strong class="text-white">Muy fácil</strong>',
+          rev_badge_2: 'Facilidad para contactar: <strong class="text-white">Muy fácil</strong>',
+          rev_cta_maps: 'Ver las 51 Reseñas de 5 Estrellas en Google Maps',
+          rev_cta_wa: 'Reservar por WhatsApp →',
+          ft_area: 'Bayahíbe y La Romana, República Dominicana · Abierto 24/7',
+          ft_maps: 'Google Maps (5.0 ★) ↗',
+          ft_cta: 'Escribir por WhatsApp →',
+          ft_rights: 'Todos los derechos reservados.',
+          ft_crafted: 'Creado por',
+          dock_cta: 'Cotizar WhatsApp'
+        }
+      };
+
+      /* Format WhatsApp Message with Silent Spanish Translation for EN Users */
+      function buildWaUrl(enMsg, esMsg) {
+        const finalMsg = lang === 'es'
+          ? esMsg
+          : enMsg + '\n\n--- Traducción para Morel Taxi ---\n' + esMsg;
+        return WA_BASE + '?text=' + encodeURIComponent(finalMsg);
+      }
+
+      function formatLocalDate(dObj, targetLang) {
+        if (!dObj) return null;
+        return MONTHS[targetLang][dObj.m].slice(0, 3) + ' ' + dObj.d + ', ' + dObj.y;
+      }
+
+      function updateStaticWaLinks() {
+        document.querySelectorAll('[data-wa-action]').forEach(function (el) {
+          const action = el.getAttribute('data-wa-action');
+          const key = el.getAttribute('data-wa-key');
+          let en = "Hello Morel Taxi Services! I'd like a direct fair quote for a transfer or excursion in Bayahíbe / La Romana.";
+          let es = '¡Hola Morel Taxi Services! Quisiera una cotización directa para un traslado o excursión en Bayahíbe / La Romana.';
+
+          if (action === 'route') {
+            const item = TRANSFERS.find(function (t) { return t.id === key; });
+            if (item) {
+              en = "Hello Morel Taxi Services! I'd like a direct fair quote for:\n• Transfer: " + item.en;
+              es = '¡Hola Morel Taxi Services! Quisiera una cotización directa para:\n• Traslado: ' + item.es;
+            }
+          } else if (action === 'excursion') {
+            const item = EXCURSIONS.find(function (t) { return t.id === key; });
+            if (item) {
+              en = "Hello Morel Taxi Services! I'd like a direct fair quote for:\n• Excursion: " + item.en;
+              es = '¡Hola Morel Taxi Services! Quisiera una cotización directa para:\n• Excursión: ' + item.es;
+            }
+          }
+          el.setAttribute('href', buildWaUrl(en, es));
+        });
+      }
+
+      function renderRouteSheet() {
+        const list = mode === 'transfer' ? TRANSFERS : EXCURSIONS;
+        const activeId = mode === 'transfer' ? selectedRouteId : selectedExcursionId;
+        const current = list.find(function (i) { return i.id === activeId; }) || list[0];
+
+        document.getElementById('val-route-code').textContent = current.code;
+        document.getElementById('val-route-text').textContent = current[lang];
+        document.getElementById('sheet-route-title').textContent = I18N[lang][mode === 'transfer' ? 'lbl_route_transfer' : 'lbl_route_excursion'];
+
+        document.getElementById('route-list').innerHTML = list.map(function (item) {
+          const selected = item.id === activeId;
+          return (
+            '<button type="button" onclick="MorelApp.pickRoute(\'' + item.id + '\')" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border text-left transition ' + (selected ? 'bg-obsidian border-gold' : 'bg-obsidian/50 border-white/10 hover:border-gold/50') + '">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="min-w-[44px] text-center bg-gold/15 text-gold text-[10px] font-bold px-2 py-1 rounded-md shrink-0">' + item.code + '</span>' +
+                '<span class="text-sm font-semibold text-white leading-snug">' + item[lang] + '</span>' +
+              '</span>' +
+              (selected ? '<span class="text-gold text-sm font-bold shrink-0">✓</span>' : '') +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderPaxSheet() {
+        const current = PAX.find(function (p) { return p.id === selectedPaxId; }) || PAX[0];
+        document.getElementById('val-pax-text').textContent = current[lang];
+
+        document.getElementById('pax-list').innerHTML = PAX.map(function (item) {
+          const selected = item.id === selectedPaxId;
+          return (
+            '<button type="button" onclick="MorelApp.pickPax(\'' + item.id + '\')" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border text-left transition ' + (selected ? 'bg-obsidian border-gold' : 'bg-obsidian/50 border-white/10 hover:border-gold/50') + '">' +
+              '<span class="text-sm font-semibold text-white">' + item[lang] + '</span>' +
+              (selected ? '<span class="text-gold text-sm font-bold shrink-0">✓</span>' : '') +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderCalendar() {
+        const calText = document.getElementById('val-cal-text');
+        if (selectedDate) {
+          calText.textContent = formatLocalDate(selectedDate, lang);
+          calText.className = 'text-sm font-semibold text-white truncate';
+        } else {
+          calText.textContent = I18N[lang].cal_placeholder;
+          calText.className = 'text-sm font-medium text-white/60 truncate';
+        }
+
+        document.getElementById('cal-month-label').textContent = MONTHS[lang][calMonth] + ' ' + calYear;
+        document.getElementById('cal-weekdays').innerHTML = WEEKDAYS[lang].map(function (w) {
+          return '<div>' + w + '</div>';
+        }).join('');
+
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+
+        let html = '';
+        for (let i = 0; i < firstDay; i++) {
+          html += '<div></div>';
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const cellTime = new Date(calYear, calMonth, d).getTime();
+          const isPast = cellTime < todayMidnight;
+          const isSelected = selectedDate && selectedDate.y === calYear && selectedDate.m === calMonth && selectedDate.d === d;
+          const isToday = cellTime === todayMidnight;
+
+          if (isPast) {
+            html += '<button type="button" disabled class="h-10 rounded-lg text-xs font-medium text-white/20 cursor-not-allowed">' + d + '</button>';
+          } else {
+            const cls = isSelected
+              ? 'bg-gold text-obsidian font-bold'
+              : (isToday ? 'bg-obsidian border border-gold/60 text-gold font-bold hover:bg-gold hover:text-obsidian' : 'bg-obsidian/60 text-white hover:bg-white/10 font-medium');
+            html += '<button type="button" onclick="MorelApp.pickDate(' + calYear + ',' + calMonth + ',' + d + ')" class="h-10 rounded-lg text-xs transition ' + cls + '">' + d + '</button>';
+          }
+        }
+        document.getElementById('cal-days').innerHTML = html;
+      }
+
+      function closeSheets() {
+        ['route', 'pax', 'cal'].forEach(function (name) {
+          const s = document.getElementById('sheet-' + name);
+          const t = document.getElementById('trigger-' + name);
+          if (s) s.classList.remove('is-open');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+        document.getElementById('portal-backdrop').classList.remove('is-open');
+        document.body.classList.remove('overflow-hidden');
+        activeSheet = null;
+      }
+
+      function openSheet(name) {
+        if (activeSheet === name) {
+          closeSheets();
+          return;
+        }
+        closeSheets();
+        const s = document.getElementById('sheet-' + name);
+        const t = document.getElementById('trigger-' + name);
+        if (!s || !t) return;
+        document.getElementById('portal-backdrop').classList.add('is-open');
+        s.classList.add('is-open');
+        t.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overflow-hidden');
+        activeSheet = name;
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        const tBtn = document.getElementById('tab-transfer');
+        const eBtn = document.getElementById('tab-excursion');
+        if (mode === 'transfer') {
+          tBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-gold text-obsidian';
+          eBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-white/70 hover:text-white';
+        } else {
+          eBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-gold text-obsidian';
+          tBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-white/70 hover:text-white';
+        }
+        tBtn.setAttribute('aria-selected', String(mode === 'transfer'));
+        eBtn.setAttribute('aria-selected', String(mode === 'excursion'));
+
+        document.getElementById('lbl-route').textContent = I18N[lang][mode === 'transfer' ? 'lbl_route_transfer' : 'lbl_route_excursion'];
+        document.getElementById('lbl-notes').textContent = I18N[lang][mode === 'transfer' ? 'lbl_notes_transfer' : 'lbl_notes_excursion'];
+        document.getElementById('input-notes').placeholder = I18N[lang][mode === 'transfer' ? 'ph_notes_transfer' : 'ph_notes_excursion'];
+        renderRouteSheet();
+      }
+
+      function setLang(nextLang, persist) {
+        if (!I18N[nextLang]) return;
+        lang = nextLang;
+        document.documentElement.lang = lang;
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+        }
+
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+
+        // Show/hide Spanish translation under Lisa Brandt's verbatim review
+        const esRev = document.getElementById('rev-es-translation');
+        if (esRev) esRev.classList.toggle('hidden', lang !== 'es');
+
+        // Toggle buttons
+        const enBtn = document.getElementById('btn-lang-en');
+        const esBtn = document.getElementById('btn-lang-es');
+        if (lang === 'en') {
+          enBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wider transition bg-gold text-obsidian';
+          esBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wider transition text-white/70 hover:text-white';
+        } else {
+          esBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wider transition bg-gold text-obsidian';
+          enBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold tracking-wider transition text-white/70 hover:text-white';
+        }
+        enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+        esBtn.setAttribute('aria-pressed', String(lang === 'es'));
+
+        setMode(mode);
+        renderPaxSheet();
+        renderCalendar();
+        updateStaticWaLinks();
+      }
+
+      function init() {
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Detect initial language
+        let initial = 'en';
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'en' || saved === 'es') {
+            initial = saved;
+          } else if (navigator.language && navigator.language.toLowerCase().startsWith('es')) {
+            initial = 'es';
+          }
+        } catch (_) {}
+        setLang(initial, false);
+
+        // Backdrop & Escape dismissal
+        document.getElementById('portal-backdrop').addEventListener('click', closeSheets);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && activeSheet) closeSheets();
+        });
+
+        // Form submit -> Silent dual-language WhatsApp
+        document.getElementById('trip-desk-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          closeSheets();
+
+          const list = mode === 'transfer' ? TRANSFERS : EXCURSIONS;
+          const activeId = mode === 'transfer' ? selectedRouteId : selectedExcursionId;
+          const item = list.find(function (i) { return i.id === activeId; }) || list[0];
+          const pax = PAX.find(function (p) { return p.id === selectedPaxId; }) || PAX[0];
+          const notes = (document.getElementById('input-notes').value || '').trim();
+
+          const enDate = selectedDate ? formatLocalDate(selectedDate, 'en') : 'Flexible / TBD';
+          const esDate = selectedDate ? formatLocalDate(selectedDate, 'es') : 'Flexible / Por definir';
+
+          const enMsg =
+            "Hello Morel Taxi Services! I'd like a direct fair quote:\n" +
+            '• Service: ' + (mode === 'transfer' ? 'Airport / Private Transfer' : 'Island / Private Excursion') + '\n' +
+            '• Selection: ' + item.en + '\n' +
+            '• Passengers: ' + pax.en + '\n' +
+            '• Date: ' + enDate +
+            (notes ? '\n• Notes (Flight/Hotel/Ship): ' + notes : '');
+
+          const esMsg =
+            '¡Hola Morel Taxi Services! Quisiera una cotización directa:\n' +
+            '• Servicio: ' + (mode === 'transfer' ? 'Aeropuerto / Traslado Privado' : 'Excursión Privada') + '\n' +
+            '• Selección: ' + item.es + '\n' +
+            '• Pasajeros: ' + pax.es + '\n' +
+            '• Fecha: ' + esDate +
+            (notes ? '\n• Notas (Vuelo/Hotel/Crucero): ' + notes : '');
+
+          window.open(buildWaUrl(enMsg, esMsg), '_blank', 'noopener,noreferrer');
+        });
+
+        // Media protection
+        document.querySelectorAll('img').forEach(function (img) {
+          img.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+          img.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+
+      return {
+        setLang: setLang,
+        setMode: setMode,
+        openSheet: openSheet,
+        closeSheets: closeSheets,
+        pickRoute: function (id) {
+          if (mode === 'transfer') selectedRouteId = id;
+          else selectedExcursionId = id;
+          renderRouteSheet();
+          closeSheets();
+        },
+        pickPax: function (id) {
+          selectedPaxId = id;
+          renderPaxSheet();
+          closeSheets();
+        },
+        shiftMonth: function (delta) {
+          calMonth += delta;
+          if (calMonth < 0) { calMonth = 11; calYear--; }
+          if (calMonth > 11) { calMonth = 0; calYear++; }
+          renderCalendar();
+        },
+        pickDate: function (y, m, d) {
+          selectedDate = { y: y, m: m, d: d };
+          renderCalendar();
+          closeSheets();
+        },
+        clearDate: function () {
+          selectedDate = null;
+          renderCalendar();
+          closeSheets();
+        },
+        pickToday: function () {
+          selectedDate = { y: now.getFullYear(), m: now.getMonth(), d: now.getDate() };
+          calYear = now.getFullYear();
+          calMonth = now.getMonth();
+          renderCalendar();
+          closeSheets();
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
